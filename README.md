@@ -1,14 +1,5 @@
 # ONVIFLocalCam
 
-<p align="center">
-  <img src="docs/brand/icon-192.png" width="128" height="128" alt="Ícone do ONVIFLocalCam">
-</p>
-
-<p align="center">
-  <strong>Visualizador de câmeras IP locais — ONVIF e RTSP — para Android</strong><br>
-  smartphones, tablets, Android TV e TV Box
-</p>
-
 [![Licença: GPL-3.0-or-later](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-green.svg)](https://developer.android.com/about/versions/oreo)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF.svg)](https://kotlinlang.org)
@@ -16,6 +7,9 @@
 [![Idiomas](https://img.shields.io/badge/idiomas-pt--BR%20%7C%20en%20%7C%20es-lightgrey.svg)](#idiomas)
 [![Android build](https://github.com/psdurco/ONVIFLocalCam/actions/workflows/build.yml/badge.svg)](https://github.com/psdurco/ONVIFLocalCam/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/psdurco/ONVIFLocalCam)](https://github.com/psdurco/ONVIFLocalCam/releases/latest)
+
+Visualizador de câmeras IP locais — **ONVIF** e **RTSP** — para Android nativo
+(smartphones, tablets, Android TV e TV Box).
 
 O aplicativo funciona integralmente na rede local, **sem servidores externos,
 nuvem, contas de fabricante, assinaturas ou telemetria**. Ele continua
