@@ -23,12 +23,12 @@ jobs:
           yes | "$SDKM_BIN/sdkmanager" --licenses > /dev/null 2>&1 || true
           "$SDKM_BIN/sdkmanager" --install "platforms;android-36" "build-tools;36.0.0"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Build, test and lint
         run: ./gradlew --no-daemon assembleDebug assembleRelease testDebugUnitTest lintDebug
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: android-builds
           path: |
