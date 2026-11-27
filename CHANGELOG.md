@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.1] - 2026-11-27
+
+### Changed
+
+- **Production signing**: the published APK and bundle are now signed with the
+  project release key instead of the Android debug key. The release key is kept
+  out of version control (`keystore.properties` + `keystore/*.jks`, both
+  gitignored); `app/build.gradle.kts` reads it when present and falls back to an
+  unsigned build when it is absent, so CI is unaffected.
+- Version bumped to 1.1.1 (versionCode 3).
+
+### Notes
+
+- Because the signing identity changed, installing over a previous 1.1.0 build
+  requires uninstalling it first (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`).
+
 ## [1.1.0] - 2026-11-27
 
 ### Added

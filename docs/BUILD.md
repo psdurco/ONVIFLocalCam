@@ -63,9 +63,23 @@ unsigned:
 # app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
-To sign a release locally, use Android Studio (Build → Generate Signed
-Bundle/APK) with your own key. **Never commit signing keys or credentials to the
-repository.**
+To sign a release locally, create `keystore.properties` in the project root (not
+versioned) and point it at your keystore:
+
+```properties
+storeFile=keystore/onviflocalcam-release.jks
+storePassword=********
+keyAlias=onviflocalcam
+keyPassword=********
+```
+
+With that file present, `./gradlew assembleRelease bundleRelease` produces a
+signed APK (`app/build/outputs/apk/release/app-release.apk`) and a signed bundle
+(`app/build/outputs/bundle/release/app-release.aab`). Without it the release is
+built unsigned, so CI keeps working.
+
+**Never commit signing keys or credentials to the repository** (`*.jks`,
+`keystore.properties` are gitignored).
 
 ## Architectures
 
