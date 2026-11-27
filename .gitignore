@@ -1,12 +1,15 @@
 # Build output
 .gradle/
 build/
-app/build/
+**/build/
 *.apk
 *.aab
 *.ap_
 *.dex
 captures/
+
+# Local artifacts (build reports, APKs for delivery)
+/dist/
 
 # Local configuration
 local.properties
@@ -16,11 +19,12 @@ local.properties
 *.iml
 .kotlin/
 
-# Signing material — never commit keys or credentials
+# Secrets — never commit keys, credentials or local environment notes
 *.jks
 *.keystore
 keystore.properties
 signing.properties
+LOCAL_SECRETS.md
 
 # OS files
 .DS_Store
