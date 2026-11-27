@@ -29,3 +29,6 @@ LOCAL_SECRETS.md
 # OS files
 .DS_Store
 Thumbs.db
+
+# Published release binaries: versioned on purpose (universal APK goes to Git LFS)
+!release/**/*.apk

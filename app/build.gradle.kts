@@ -49,6 +49,17 @@ android {
         }
     }
 
+    // Per-ABI APKs plus a universal one, so a download is ~1/4 of the universal size.
+    // Bundles (AAB) are unaffected: Play splits them per device.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            isUniversalApk = true
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false

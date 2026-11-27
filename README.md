@@ -26,12 +26,18 @@ televisões conectadas a TV Box exibindo câmeras 24 horas por dia.
 
 ## Download
 
-APK universal **assinado com a chave de produção** do projeto, ~192 MiB, para
-Android 8.0+ (arm64-v8a, armeabi-v7a, x86, x86_64):
+APK **assinado com a chave de produção** do projeto — versão 1.1.1, `versionCode`
+3 — para Android 8.0+ (API 26):
 
-**[ONVIFLocalCam 1.1.0 — releases](https://github.com/psdurco/ONVIFLocalCam/releases/latest)**
+- **arm64-v8a (recomendado, 52 MiB)** —
+  [`release/v1.1.1/ONVIFLocalCam-1.1.1-arm64-v8a.apk`](release/v1.1.1/ONVIFLocalCam-1.1.1-arm64-v8a.apk)
+- **universal, todas as ABIs (191 MiB, via Git LFS)** —
+  [`release/v1.1.1/ONVIFLocalCam-1.1.1-universal.apk`](release/v1.1.1/ONVIFLocalCam-1.1.1-universal.apk)
+- **demais ABIs** (armeabi-v7a, x86, x86_64), o bundle `.aab` e
+  `SHA256SUMS` — [Release v1.1.1](https://github.com/psdurco/ONVIFLocalCam/releases/tag/v1.1.1)
 
-Cada release publica o APK e um `SHA256SUMS.txt`; confira com
+Os binários ficam na pasta [`release/`](release/). O APK universal é versionado
+por Git LFS: rode `git lfs install && git lfs pull` após clonar. Confira com
 `sha256sum -c SHA256SUMS.txt`. Instalação e uso em [Instalação](#instalação).
 
 ---

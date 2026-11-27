@@ -1,0 +1,2 @@
+69472b1b7990ce11febd9ea2888a3d674cbb118a5c40a4e0953df88f1b7cc30c  ONVIFLocalCam-1.1.1-arm64-v8a.apk
+7a77a93a9ed5a467337de50c7964f15a48fa61760077d4a9c4fa01ce7d2aeb7e  ONVIFLocalCam-1.1.1-universal.apk
