@@ -1,289 +1,307 @@
 # ONVIFLocalCam
 
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
-[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/oreo)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![LibVLC](https://img.shields.io/badge/LibVLC-3.6.5-FF8800?logo=vlcmediaplayer&logoColor=white)](https://www.videolan.org/vlc/libvlc.html)
-[![Android TV ready](https://img.shields.io/badge/Android%20TV-ready-brightgreen.svg)](docs/INSTALL.md)
-[![Languages](https://img.shields.io/badge/languages-EN%20%7C%20PT--BR%20%7C%20ES-informational.svg)](#languages)
-[![No telemetry](https://img.shields.io/badge/telemetry-none-success.svg)](#security-and-privacy)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/psdurco/ONVIFLocalCam/pulls)
-[![Build](https://github.com/psdurco/ONVIFLocalCam/actions/workflows/build.yml/badge.svg)](https://github.com/psdurco/ONVIFLocalCam/actions/workflows/build.yml)
-[![Made in Brazil](https://img.shields.io/badge/made%20in-Brazil%20%F0%9F%87%A7%F0%9F%87%B7-009C3B.svg)](#author)
+[![Licença: GPL-3.0-or-later](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-green.svg)](https://developer.android.com/about/versions/oreo)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.1-7F52FF.svg)](https://kotlinlang.org)
+[![LibVLC](https://img.shields.io/badge/LibVLC-3.6.5-orange.svg)](https://www.videolan.org/vlc/libvlc.html)
+[![Idiomas](https://img.shields.io/badge/idiomas-pt--BR%20%7C%20en%20%7C%20es-lightgrey.svg)](#idiomas)
+[![Android build](https://github.com/psdurco/ONVIFLocalCam/actions/workflows/build.yml/badge.svg)](https://github.com/psdurco/ONVIFLocalCam/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/psdurco/ONVIFLocalCam)](https://github.com/psdurco/ONVIFLocalCam/releases/latest)
 
-A native Android viewer for **local IP cameras** — **ONVIF** and **RTSP** — built
-for phones, tablets, Android TV and TV boxes.
+Visualizador de câmeras IP locais — **ONVIF** e **RTSP** — para Android nativo
+(smartphones, tablets, Android TV e TV Box).
 
-The app runs entirely on your local network: **no cloud, no accounts, no vendor
-servers, no subscriptions and no telemetry**. It keeps working when the network
-has no Internet access — the usual setup for a TV stick showing cameras 24/7.
-
-> Developed by a **Brazilian developer** — see [Author](#author). The app UI
-> ships in Portuguese, English and Spanish.
+O aplicativo funciona integralmente na rede local, **sem servidores externos,
+nuvem, contas de fabricante, assinaturas ou telemetria**. Ele continua
+funcionando quando a rede não tem acesso à Internet — cenário comum em
+televisões conectadas a TV Box exibindo câmeras 24 horas por dia.
 
 ---
 
-## Screenshots
+## Download
 
-| Home (pt-BR) | Home (es) | Settings | Playback |
+APK universal assinado (chave debug), ~192 MiB, para Android 8.0+ (arm64-v8a,
+armeabi-v7a, x86, x86_64):
+
+**[ONVIFLocalCam 1.1.0 — releases](https://github.com/psdurco/ONVIFLocalCam/releases/latest)**
+
+Cada release publica o APK e um `SHA256SUMS.txt`; confira com
+`sha256sum -c SHA256SUMS.txt`. Instalação e uso em [Instalação](#instalação).
+
+---
+
+## Capturas
+
+| Menu (pt-BR) | Menu (es) | Configurações | Reprodução |
 |:---:|:---:|:---:|:---:|
-| ![Home in Portuguese](docs/screenshots/home-pt-br.png) | ![Home in Spanish](docs/screenshots/home-es.png) | ![Settings](docs/screenshots/settings.png) | ![Playback](docs/screenshots/playback.png) |
+| ![Menu em português](docs/screenshots/home-pt-br.png) | ![Menu em espanhol](docs/screenshots/home-es.png) | ![Configurações](docs/screenshots/settings.png) | ![Reprodução](docs/screenshots/playback.png) |
 
 ---
 
-## Table of contents
+## Índice
 
-- [Features](#features)
-- [Supported camera types](#supported-camera-types)
-  - [EKASA cameras (RTSP only)](#ekasa-cameras-rtsp-only)
-- [Languages](#languages)
-- [Requirements](#requirements)
-- [Build](#build)
-- [Install](#install)
-- [Usage](#usage)
-- [Settings](#settings)
-- [Security and privacy](#security-and-privacy)
-- [Project structure](#project-structure)
-- [Architecture decisions](#architecture-decisions)
-- [Known limitations](#known-limitations)
-- [Contributing](#contributing)
-- [License](#license)
-- [Author](#author)
-
----
-
-## Features
-
-### Discovery and setup
-
-- **Automatic discovery** of ONVIF cameras through WS-Discovery (UDP multicast).
-- **Controlled subnet scan** as a fallback: per-port timeout, bounded
-  concurrency, cooperative cancellation and a live progress indicator.
-- Detection of **RTSP-only cameras** (no ONVIF) during the scan, pre-filling the
-  RTSP URL (`/stream1` for Tuya-style devices).
-- **Manual setup** by IP/hostname, ONVIF port, user, password, and main and
-  secondary RTSP URLs.
-- Device information: manufacturer, model, serial number, firmware and service
-  endpoints (`GetDeviceInformation`, `GetCapabilities`, `GetProfiles`,
-  `GetStreamUri`).
-- ONVIF authentication with **WS-Security UsernameToken (PasswordDigest)**, plus
-  HTTP **Basic/Digest** as fallback.
-
-### Playback
-
-- **LibVLC** engine: RTSP over TCP or UDP, H.264, H.265/HEVC and MJPEG.
-- **Main and sub streams**; hardware decoding; configurable network buffer.
-- **Grids** of 1, 2, 4, 6, 9 and 16 cameras, per-position camera selection,
-  full-screen expansion and return to the grid.
-- **Automatic reconnection** with progressive backoff and a per-camera watchdog
-  that detects a frozen stream and restarts only the affected view.
-- Playback events (error, stall, reconnect) stored in a local SQLite log and
-  shown in the Diagnostics screen, with automatic pruning.
-
-### Always-on and remote control
-
-- Screen kept awake, immersive mode and autoplay on launch.
-- **Favorites** and automatic restore of the last layout.
-- Full **D-pad navigation** (DPAD/OK/Back) with focus highlight, and
-  `LEANBACK_LAUNCHER` support for Android TV.
-- Optional **launcher mode** (the app replaces the home screen) and autostart
-  after boot.
-
-### Privacy and security
-
-- No telemetry, analytics, ads, Firebase or remote backend.
-- Credentials encrypted with **AES-GCM** using a key from the **Android
-  Keystore**.
-- Optional **PIN** protection for the settings.
-- Settings import/export **without credentials by default**.
-- No real network data ships in the APK: the sample camera uses a documentation
-  address and a masked password.
+- [Download](#download)
+- [Capturas](#capturas)
+- [Funcionalidades](#funcionalidades)
+- [Tipos de câmera suportados](#tipos-de-câmera-suportados)
+  - [Câmeras EKASA (RTSP puro)](#câmeras-ekasa-rtsp-puro)
+- [Idiomas](#idiomas)
+- [Requisitos](#requisitos)
+- [Compilação](#compilação)
+- [Instalação](#instalação)
+- [Como usar](#como-usar)
+- [Configurações](#configurações)
+- [Segurança e privacidade](#segurança-e-privacidade)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Limitações conhecidas](#limitações-conhecidas)
+- [Contribuindo](#contribuindo)
+- [Licença](#licença)
+- [English summary](#english-summary)
 
 ---
 
-## Supported camera types
+## Funcionalidades
 
-| Type | Discovery | How to add |
-|------|-----------|------------|
-| ONVIF (Media1/Media2 profiles) | WS-Discovery or subnet scan | Automatic, or manual with "Query ONVIF" to fetch the URLs |
-| Plain RTSP (no ONVIF) | Subnet scan (RTSP probe) | Manual: provide the RTSP URL |
-| **EKASA** (RTSP only) | Subnet scan (when it answers RTSP) | **Manual**, following the connection string |
+### Descoberta e cadastro
 
-> Tip: on plain RTSP cameras the **"Query ONVIF"** button does nothing useful —
-> they do not speak ONVIF. Enter the RTSP URL directly.
+- **Descoberta automática** de câmeras ONVIF por WS-Discovery (UDP multicast).
+- **Varredura controlada da sub-rede** local como alternativa, com timeout por
+  porta, limite de concorrência, cancelamento e indicador de progresso.
+- Detecção de **câmeras somente RTSP** (sem ONVIF) durante a varredura, com
+  pré-preenchimento da URL RTSP.
+- **Cadastro manual** por IP/hostname, porta ONVIF, usuário, senha e URLs RTSP
+  principal e secundária.
+- Consulta de informações do dispositivo: fabricante, modelo, número de série,
+  firmware e endereço dos serviços (`GetDeviceInformation`, `GetCapabilities`,
+  `GetProfiles`, `GetStreamUri`).
+- Autenticação ONVIF com **WS-Security UsernameToken (PasswordDigest)** e
+  HTTP **Basic/Digest** como alternativa.
 
-### EKASA cameras (RTSP only)
+### Reprodução
 
-**EKASA** cameras do not expose an ONVIF service, so the app uses **RTSP**: there
-are no ONVIF profiles to query and no device information to read. Adding one is
-**manual**, using this connection string format:
+- Engine **LibVLC**: RTSP, H.264, H.265/HEVC, MJPEG.
+- Streams **principal** e **secundário**; transporte TCP ou UDP; decodificação
+  por hardware; buffer de rede configurável.
+- **Mosaicos** de 1, 2, 4, 6, 9 e 16 câmeras, seleção por posição, expansão
+  para tela cheia e retorno ao mosaico.
+- **Reconexão automática** com intervalos progressivos e watchdog que detecta
+  stream congelado e reinicia apenas a exibição afetada.
+- Registro de eventos (erro, travamento, reconexão) em banco local, visível no
+  Diagnóstico, com expurgo automático.
+
+### Uso contínuo e controle remoto
+
+- Tela sempre ligada, modo imersivo e reprodução automática ao abrir.
+- **Favoritos** e recuperação automática do último layout.
+- Navegação completa por **controle remoto** (DPAD/OK/Voltar), com destaque de
+  foco; compatível com o launcher da Android TV (`LEANBACK_LAUNCHER`).
+- Modo **launcher** opcional (o app abre no lugar da tela inicial) e
+  inicialização automática após o boot.
+
+### Privacidade e segurança
+
+- Sem telemetria, analytics, anúncios, Firebase ou backend remoto.
+- Credenciais armazenadas com **AES-GCM** e chave do **Android Keystore**.
+- Proteção opcional das configurações por **PIN**.
+- Importação/exportação de configurações **sem credenciais por padrão**.
+- Nenhum dado de rede real é distribuído no APK: a câmera de exemplo traz
+  endereço e senha meramente ilustrativos.
+
+---
+
+## Tipos de câmera suportados
+
+| Tipo | Descoberta | Como cadastrar |
+|------|------------|----------------|
+| ONVIF (perfis Media1/Media2) | WS-Discovery ou varredura | Automática ou manual, com "Consultar ONVIF" para obter as URLs |
+| RTSP puro (sem ONVIF) | Varredura da sub-rede (probe RTSP) | Manual, informando a URL RTSP |
+| **EKASA** (RTSP puro) | Varredura (quando responde a RTSP) | **Manual**, seguindo a string de conexão |
+
+> Dica: em câmeras RTSP puras o botão **"Consultar ONVIF"** não funciona — elas
+> não falam o protocolo ONVIF. Informe a URL RTSP diretamente.
+
+### Câmeras EKASA (RTSP puro)
+
+Para câmeras da linha **EKASA** o aplicativo usa **RTSP** — essas câmeras não
+expõem serviço ONVIF, portanto não há descoberta de perfis nem consulta de
+capacidades. O cadastro é **manual**, preenchendo a URL RTSP no formato:
 
 ```text
-rtsp://user:password@CAMERA_IP:PORT/STREAM_PATH
+rtsp://usuario:senha@IP_DA_CAMERA:PORTA/CAMINHO_DO_STREAM
 ```
 
-This is the example string the app ships with (the seeded camera named
-**EKASA**):
+Modelo usado como exemplo dentro do aplicativo (câmera semeada na primeira
+execução, com nome **EKASA**):
 
 ```text
 rtsp://usuario:*****@10.10.10.10:8554/stream1
 ```
 
-Replace each part with the real data of your camera:
+Substitua cada parte pelos dados reais da sua câmera:
 
-| Part | Meaning | Notes |
-|------|---------|-------|
-| `usuario` | RTSP user | defined in the vendor app |
-| `*****` | RTSP password | masked in the example; use the real password |
-| `10.10.10.10` | camera IP | documentation-reserved address |
-| `8554` | RTSP port | typical for this camera line (some models use `554`) |
-| `/stream1` | stream path | on many models `/stream2` is the sub-stream |
+| Parte | Significado | Observação |
+|-------|-------------|------------|
+| `usuario` | usuário do RTSP | definido no app do fabricante |
+| `*****` | senha do RTSP | aparece mascarada no exemplo; use a senha real |
+| `10.10.10.10` | IP da câmera | endereço reservado apenas para documentação |
+| `8554` | porta RTSP | típica das câmeras dessa linha (algumas usam `554`) |
+| `/stream1` | caminho do stream | em muitos modelos `/stream2` é o sub-stream |
 
-Step by step:
+Passo a passo:
 
-1. Open **Add camera**.
-2. Set **Name** to something like `EKASA`.
-3. Leave **ONVIF address/port** empty — the camera has no ONVIF service.
-4. In **Main RTSP URL**, paste the string above with the real user, password,
-   IP, port and path.
-5. (Optional) Fill **Secondary RTSP URL** to use the sub-stream in grids.
-6. Save and open the camera. If authentication fails, check the user/password
-   and whether the camera accepts `Digest`/`Basic` over RTSP.
+1. Abra **Adicionar câmera**.
+2. Em **Nome**, informe algo como `EKASA`.
+3. Deixe **Endereço/Porta ONVIF** em branco (a câmera não tem ONVIF).
+4. Em **URL RTSP principal**, cole a string acima com usuário, senha, IP, porta
+   e caminho reais.
+5. (Opcional) Preencha **URL RTSP secundária** para usar o sub-stream nos
+   mosaicos.
+6. Salve e abra a câmera. Se a autenticação falhar, confira usuário/senha e se
+   a câmera aceita `Digest`/`Basic` no RTSP.
 
-The seeded **EKASA** camera is only a template: it will not connect until you
-edit the URL with real values.
-
----
-
-## Languages
-
-The app follows the **Android system language**, with no manual selection:
-
-- **Portuguese (Brazil)** — `values-pt`
-- **English** — `values` (default/fallback)
-- **Spanish** — `values-es`
-
-All UI text — menus, dialogs, validation errors, discovery labels and event log
-entries — comes from string resources. To add a language, create
-`app/src/main/res/values-<code>/strings.xml` with the same keys and add the code
-to `app/src/main/res/xml/locales_config.xml`.
-
-On **Android 13+** the language can also be chosen per app in
-**System settings → Apps → ONVIFLocalCam → Language** (enabled by
-`locales_config.xml` and `android:localeConfig`). On older versions the global
-system language applies; if it is not translated, the app falls back to English.
+A câmera de exemplo **EKASA** já vem cadastrada na primeira execução apenas
+como modelo: ela não conecta até que você edite a URL com os dados reais.
 
 ---
 
-## Requirements
+## Idiomas
 
-- Android 8.0 (API 26) or newer.
-- An IP camera reachable on the same local network.
-- To build: JDK 17, Android SDK (compileSdk 36, build-tools 36.0.0) and Gradle
-  8.11.1 (the wrapper is included).
+O aplicativo segue o **idioma configurado no Android**, sem seleção manual
+obrigatória:
+
+- Português (Brasil) — `values-pt`
+- Inglês — `values` (padrão)
+- Espanhol — `values-es`
+
+A tradução é feita por recursos de string (`res/values*/strings.xml`), e todos
+os textos de interface — menus, diálogos, mensagens de erro, rótulos da
+descoberta e registros de evento — estão nesses arquivos. Para adicionar um
+idioma, crie `app/src/main/res/values-<código>/strings.xml` com as mesmas
+chaves e inclua o código em `app/src/main/res/xml/locales_config.xml`.
+
+Em **Android 13+** o idioma também pode ser escolhido por aplicativo, em
+**Configurações do sistema → Apps → ONVIFLocalCam → Idioma** (o arquivo
+`locales_config.xml` e o atributo `android:localeConfig` já habilitam essa
+tela). Em versões anteriores vale o idioma global do sistema; se o idioma não
+for suportado, o app usa o inglês.
 
 ---
 
-## Build
+## Requisitos
+
+- Android 8.0 (API 26) ou superior.
+- Câmera IP acessível pela mesma rede local do dispositivo.
+- Para compilar: JDK 17, Android SDK (compileSdk 36, build-tools 36.0.0) e
+  Gradle 8.11.1 (o projeto inclui o wrapper).
+
+---
+
+## Compilação
 
 ```bash
 git clone https://github.com/psdurco/ONVIFLocalCam.git
 cd ONVIFLocalCam
 
-# Point the build at your SDK (or export ANDROID_HOME)
+# Aponte o SDK (ou exporte ANDROID_HOME)
 echo "sdk.dir=$HOME/Android/Sdk" > local.properties
 
 ./gradlew clean assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+APK gerado em `app/build/outputs/apk/debug/app-debug.apk`.
 
-Run the unit tests and lint, or build everything with the helper script:
+Testes, lint e APK de release:
 
 ```bash
 ./gradlew testDebugUnitTest lintDebug
-./build.sh          # clean + debug + release + tests + lint
+./gradlew assembleRelease   # release sem assinatura
 ```
 
-More details in [docs/BUILD.md](docs/BUILD.md).
+Ou use o script que executa tudo:
+
+```bash
+./build.sh
+```
+
+Instruções detalhadas em [docs/BUILD.md](docs/BUILD.md).
 
 ---
 
-## Install
+## Instalação
 
-1. Copy the APK to the device (USB, SD card or ADB).
-2. Install it:
+1. Copie o APK para o dispositivo (USB, cartão SD ou ADB).
+2. Instale:
 
    ```bash
    adb install -r ONVIFLocalCam.apk
    ```
 
-3. Allow installs from unknown sources if prompted.
+3. Autorize a instalação de fontes externas, se solicitado.
 
-On Android TV / TV boxes, install via ADB
-(`adb connect <TV_IP> && adb install -r ONVIFLocalCam.apk`) or with a file
-manager on the device. The app shows up in the TV launcher and is fully
-navigable with the remote. See [docs/INSTALL.md](docs/INSTALL.md).
+Em Android TV / TV Box, instale por ADB (`adb connect <IP-da-TV> &&
+adb install -r ONVIFLocalCam.apk`) ou por um gerenciador de arquivos do
+dispositivo. O app aparece no launcher de TV e é navegável por controle remoto.
+Detalhes em [docs/INSTALL.md](docs/INSTALL.md).
 
-> The universal APK is large (~200 MB) because it bundles LibVLC for four ABIs
-> (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`).
-
----
-
-## Usage
-
-1. **Discover cameras** — WS-Discovery search and, if needed, a subnet scan.
-   Selecting a found device opens the setup form pre-filled.
-2. **Add camera** — name, address, ONVIF port, user, password and RTSP URL. Use
-   "Query ONVIF" only for ONVIF cameras.
-3. **View cameras** — choose the layout (1 to 16 cameras) and which camera goes
-   in each position. Tap (or press OK) to go full screen; Back returns to the
-   grid.
-4. **Favorites** — save the current playback as a favorite in Settings; it is
-   restored on the next launch.
-
-Grids prefer the **sub stream** when available (less decoding load); full screen
-uses the **main stream**.
+> O APK universal é grande (~200 MB) porque inclui a LibVLC completa para as
+> quatro ABIs (arm64-v8a, armeabi-v7a, x86, x86_64).
 
 ---
 
-## Settings
+## Como usar
 
-| Option | Description |
-|--------|-------------|
-| Save current playback as favorite | Stores the layout and selected cameras |
-| Clear favorite | Removes the saved favorite |
-| Enable/disable launcher mode | Registers the app as the home screen |
-| Network buffer (ms) | Latency versus stability for RTSP |
-| RTSP transport | TCP (recommended) or UDP |
-| Hardware decoding | Accelerates H.264/H.265 when supported |
-| Audio | Turns audio playback on or off |
-| Set/remove PIN | Protects changes to the settings |
-| Export/import settings | File backup, without credentials by default |
-| Start after boot | Optional autostart (`BootReceiver`) |
+1. **Descobrir câmeras** — busca por WS-Discovery e, se necessário, varredura da
+   sub-rede. Selecione um dispositivo encontrado para abrir o cadastro já
+   preenchido.
+2. **Adicionar câmera** — informe nome, endereço, porta ONVIF, usuário, senha e
+   URL RTSP. Use "Consultar ONVIF" apenas em câmeras ONVIF.
+3. **Visualizar câmeras** — escolha o layout (1 a 16 câmeras) e as câmeras de
+   cada posição. Toque (ou OK no controle) para expandir em tela cheia; Voltar
+   retorna ao mosaico.
+4. **Favoritos** — salve o layout atual como favorito nas Configurações; ele é
+   restaurado na próxima abertura.
 
-The **Diagnostics** screen shows the local IP and recent playback events (error,
-stall, reconnect).
+Nos mosaicos o app prefere o stream **secundário** (menor carga de
+decodificação); na tela cheia usa o **principal**.
 
 ---
 
-## Security and privacy
+## Configurações
 
-- Communication happens **only** with cameras on the local network; nothing is
-  sent to third-party servers.
-- Passwords are encrypted at rest with AES-GCM and a key held by the Android
-  Keystore.
-- The published APK contains **no** network addresses, credentials or developer
-  environment data. The sample camera (`EKASA`) uses a documentation address and
-  a masked password.
-- Settings export omits credentials by default.
-- No analytics, ads or tracking libraries.
+| Opção | Descrição |
+|-------|-----------|
+| Salvar reprodução atual como favorita | Guarda o layout e as câmeras em uso |
+| Limpar favorito | Remove o favorito salvo |
+| Ativar/desativar modo launcher | Registra o app como tela inicial |
+| Buffer de rede (ms) | Latência x estabilidade do RTSP |
+| Transporte RTSP | TCP (recomendado) ou UDP |
+| Decodificação por hardware | Acelera H.264/H.265 quando suportado |
+| Áudio | Liga/desliga a reprodução de áudio |
+| Definir/remover PIN | Protege alterações nas configurações |
+| Exportar/importar configurações | Backup em arquivo, sem credenciais por padrão |
+| Iniciar após o boot | Inicialização automática (`BootReceiver`) |
 
-Full policy in [PRIVACY.md](PRIVACY.md).
+O menu **Diagnóstico** mostra o IP local e os eventos recentes de reprodução
+(erro, travamento, reconexão).
 
 ---
 
-## Project structure
+## Segurança e privacidade
+
+- Comunicação **exclusivamente** com as câmeras da rede local; nenhum pacote é
+  enviado a servidores de terceiros.
+- Senhas cifradas em repouso com AES-GCM e chave do Android Keystore.
+- O APK publicado **não contém** endereços de rede, credenciais ou dados de
+  instalação de desenvolvimento. A câmera de exemplo (`EKASA`) usa endereço
+  reservado para documentação e senha mascarada.
+- Exportação de configurações omitindo credenciais por padrão.
+- Nenhuma biblioteca de analytics, anúncios ou rastreamento.
+
+Política completa em [PRIVACY.md](PRIVACY.md).
+
+---
+
+## Estrutura do projeto
 
 ```text
 ONVIFLocalCam/
@@ -293,90 +311,86 @@ ONVIFLocalCam/
 │       ├── main/
 │       │   ├── AndroidManifest.xml
 │       │   ├── java/br/com/psdurco/onviflocalcam/
-│       │   │   ├── MainActivity.kt   UI, navigation, LibVLC playback
-│       │   │   ├── Onvif.kt          WS-Discovery, SOAP, subnet scan, RTSP probe
-│       │   │   ├── Camera.kt         model and pure validation
-│       │   │   ├── Store.kt          AES-GCM storage, PIN, import/export
-│       │   │   ├── Db.kt             SQLite event log with pruning
-│       │   │   ├── Xml.kt            safe XML parsing (XXE off)
-│       │   │   └── BootReceiver.kt   autostart after boot
+│       │   │   ├── MainActivity.kt   UI, navegação, reprodução LibVLC
+│       │   │   ├── Onvif.kt          WS-Discovery, SOAP, varredura, probe RTSP
+│       │   │   ├── Camera.kt         modelo e validações puras
+│       │   │   ├── Store.kt          persistência AES-GCM, PIN, import/export
+│       │   │   ├── Db.kt             eventos em SQLite com expurgo
+│       │   │   ├── Xml.kt            parsing XML seguro (XXE off)
+│       │   │   └── BootReceiver.kt   auto-start após boot
 │       │   └── res/
-│       │       ├── values/           English (default)
-│       │       ├── values-pt/        Portuguese (Brazil)
-│       │       ├── values-es/        Spanish
+│       │       ├── values/           inglês (padrão)
+│       │       ├── values-pt/        português (Brasil)
+│       │       ├── values-es/        espanhol
 │       │       ├── xml/locales_config.xml
 │       │       └── drawable/, layout/
-│       └── test/java/...             unit tests (JUnit)
-├── docs/                             BUILD, INSTALL, ARCHITECTURE, screenshots
-├── build.sh                          build + tests + lint
+│       └── test/java/...             testes unitários (JUnit)
+├── docs/                             BUILD, INSTALL, ARCHITECTURE
+├── dist/                             artefatos de build (APK, relatório)
+├── build.sh                          build + testes + lint
 ├── CHANGELOG.md
 ├── LICENSE (GPL-3.0-or-later)
 └── README.md
 ```
 
----
-
-## Architecture decisions
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details. In short:
-
-- LibVLC as the playback engine, shipped as a universal APK (four ABIs).
-- WS-Discovery first; bounded subnet scan as fallback (concurrency 64).
-- WS-Security PasswordDigest with HTTP Basic/Digest fallback.
-- Sub stream in grids, main stream in full screen.
-- Exponential backoff reconnection plus a frame-based stall watchdog.
-- Credentials in AES-GCM via Android Keystore; export without credentials.
-- Android TV through `LEANBACK_LAUNCHER`, no touchscreen requirement, D-pad
-  navigation.
-- All UI strings in resources; the network layer is locale-agnostic.
+Decisões de arquitetura em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
-## Known limitations
+## Limitações conhecidas
 
-- LibVLC is bundled for every ABI, so the APK is large (~200 MB).
-- RTSP-only cameras such as **EKASA** require manual setup and expose no device
-  information (manufacturer/model).
-- Launcher switching and autostart depend on the device vendor.
-- The number of simultaneously decodable streams depends on the hardware.
-- Android 16 may ask for confirmation to access the local network.
-- WS-Discovery requires a network that allows multicast; otherwise the subnet
-  scan is used.
+- A LibVLC é empacotada em todas as ABIs, o que deixa o APK grande (~200 MB).
+- Câmeras RTSP puras, como as da linha **EKASA**, exigem cadastro manual e não
+  têm informações de dispositivo (fabricante/modelo) disponíveis.
+- A troca de launcher e o auto-start dependem do fabricante do dispositivo.
+- O número de streams simultâneos decodificáveis depende do hardware.
+- Android 16 pode solicitar confirmação de acesso à rede local.
+- A descoberta WS-Discovery depende de a rede permitir multicast; quando
+  bloqueada, a varredura da sub-rede é usada como alternativa.
 
 ---
 
-## Contributing
+## Contribuindo
 
-1. Open an issue describing the problem or proposal.
-2. Fork the repo, create a branch (`feat/my-improvement`) and send a pull
-   request.
-3. Before submitting, run:
+1. Abra uma issue descrevendo o problema ou a proposta.
+2. Faça um fork, crie um branch (`feat/minha-melhoria`) e envie um pull request.
+3. Antes de enviar, rode:
 
    ```bash
    ./gradlew testDebugUnitTest lintDebug
    ```
 
-Project conventions: plain Kotlin without unnecessary dependencies, all UI text
-in string resources (never literals in code), no new dependency without a clear
-reason, and never any telemetry.
+Boas práticas do projeto: Kotlin sem AndroidX além do necessário, textos de
+interface sempre em recursos de string (nunca literais no código), sem novas
+dependências sem justificativa e sem qualquer telemetria.
 
 ---
 
-## License
+## Licença
 
-Distributed under the **GPL-3.0-or-later** license — see [LICENSE](LICENSE).
-Third-party attributions in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-(LibVLC 3.6.5, kotlinx-coroutines, AndroidX, JUnit).
+Distribuído sob **GPL-3.0-or-later** — veja [LICENSE](LICENSE).
+Atribuições de terceiros em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+(LibVLC 3.6.5, kotlinx-coroutines, AndroidX).
 
 ---
 
-## Author
+## English summary
 
-**Paulo S. Durco** — aka **PSDurco** 🇧🇷
-*Brazilian software developer, from Brazil.*
+ONVIFLocalCam is a native Android viewer for local IP cameras supporting
+**ONVIF** and **RTSP**, designed for phones, tablets, Android TV and TV boxes.
+It runs entirely on the local network — no cloud, accounts, telemetry or ads.
 
-- GitHub: [@psdurco](https://github.com/psdurco)
-- LinkedIn: [in/psdurco](https://www.linkedin.com/in/psdurco/)
+- ONVIF discovery via WS-Discovery and a controlled subnet scan; manual setup
+  by URL as well.
+- Playback through LibVLC: H.264/H.265/MJPEG, main and sub streams, TCP/UDP,
+  hardware decoding, 1–16 camera grids, automatic reconnection.
+- **EKASA cameras are RTSP-only** (no ONVIF): add them manually using
+  `rtsp://usuario:senha@IP:PORTA/CAMINHO` (example shipped in the app:
+  `rtsp://usuario:*****@10.10.10.10:8554/stream1`).
+- UI translated into **Portuguese, English and Spanish**, following the Android
+  system language (Android 13+ also allows per-app language selection).
+- Credentials encrypted with AES-GCM/Android Keystore; no real network data is
+  bundled in the APK.
 
-Built with care in Brazil, for people who want their cameras to stay on their
-own network.
+Build with JDK 17 and the Android SDK: `./gradlew assembleDebug`. Licensed under
+GPL-3.0-or-later.
