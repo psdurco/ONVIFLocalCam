@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado a partir de uma tabela unica; mantenha as chaves em paridade
+     entre values/, values-pt/ e values-es/. -->
+<resources>
+    <string name="app_name">ONVIFLocalCam</string>
+
+    <!-- Main menu -->
+    <string name="menu_view">Ver cámaras</string>
+    <string name="menu_discover">Descubrir cámaras</string>
+    <string name="menu_add">Añadir cámara</string>
+    <string name="menu_cameras">Cámaras registradas</string>
+    <string name="menu_favorites">Favoritos</string>
+    <string name="menu_settings">Ajustes</string>
+    <string name="menu_diagnostics">Diagnóstico</string>
+    <string name="menu_about">Acerca de la app</string>
+
+    <!-- Common actions -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_ok">OK</string>
+    <string name="action_yes">Sí</string>
+    <string name="action_no">No</string>
+
+    <!-- Camera setup -->
+    <string name="cam_title">Configurar cámara</string>
+    <string name="cam_name_hint">Nombre</string>
+    <string name="cam_host_hint">Dirección (IP o nombre de host)</string>
+    <string name="cam_port_hint">Puerto ONVIF</string>
+    <string name="cam_user_hint">Usuario</string>
+    <string name="cam_pass_hint">Contraseña</string>
+    <string name="cam_rtsp_hint">URL RTSP principal</string>
+    <string name="cam_rtsp_secondary_hint">URL RTSP secundaria (opcional)</string>
+    <string name="cam_query_onvif">Consultar ONVIF</string>
+    <string name="cam_default_name">Cámara</string>
+    <string name="cam_profile_default">Perfil</string>
+    <string name="cam_info">Información del dispositivo</string>
+    <string name="cam_info_fmt">Fabricante: %1$s\nModelo: %2$s\nFirmware: %3$s\nNúmero de serie: %4$s</string>
+    <string name="cam_streams_found">Seleccione la URL RTSP:</string>
+    <string name="cam_streams_none">No fue posible obtener URLs ONVIF. Verifique la dirección, las credenciales y el reloj de la cámara.</string>
+    <string name="cam_testing">Probando…</string>
+
+    <!-- Errors and validation -->
+    <string name="err_rtsp_invalid">Introduzca una URL RTSP válida.</string>
+    <string name="err_host_invalid">Introduzca una dirección IP o nombre de host válido.</string>
+    <string name="err_port_invalid">Introduzca un puerto ONVIF válido (1 a 65535).</string>
+    <string name="err_no_cameras">Registre cámaras primero.</string>
+    <string name="err_pin_wrong">PIN incorrecto.</string>
+
+    <!-- Discovery -->
+    <string name="disc_title">Descubrir cámaras</string>
+    <string name="disc_searching">Buscando cámaras en la red local…</string>
+    <string name="disc_found">Cámaras encontradas</string>
+    <string name="disc_none">No se encontró ninguna cámara. Intente añadirla por la dirección.</string>
+    <string name="disc_cancel">Cancelar</string>
+    <string name="disc_progress">Verificando %1$d de %2$d direcciones…</string>
+    <string name="disc_label_onvif">Cámara ONVIF (%1$s)</string>
+    <string name="disc_label_rtsp">Cámara RTSP (%1$s)</string>
+    <string name="disc_label_rtsp_tuya">Cámara Tuya RTSP (%1$s)</string>
+
+    <!-- Camera list -->
+    <string name="list_empty">Ninguna cámara registrada. Use &quot;Descubrir cámaras&quot; o &quot;Añadir cámara&quot;.</string>
+    <string name="list_configure">Configurar / diagnóstico</string>
+
+    <!-- Playback -->
+    <string name="play_select_title">Seleccionar cámaras (hasta 16)</string>
+    <string name="play_now">Reproducir</string>
+    <string name="play_audio_on">Activar audio</string>
+    <string name="play_audio_off">Desactivar audio</string>
+    <string name="play_reconnect">Reconectar</string>
+    <string name="play_home">Pantalla principal</string>
+    <string name="play_reconnecting">reconectando…</string>
+    <string name="play_waiting">esperando…</string>
+    <string name="play_choose_layout">Elija el diseño</string>
+    <string name="layout_1">1 cámara</string>
+    <string name="layout_2">2 cámaras</string>
+    <string name="layout_4">4 cámaras</string>
+    <string name="layout_6">6 cámaras</string>
+    <string name="layout_9">9 cámaras</string>
+    <string name="layout_16">16 cámaras</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="set_favorite_save">Guardar la reproducción actual como favorita</string>
+    <string name="set_favorite_clear">Borrar favorito</string>
+    <string name="set_launcher_enable">Activar modo launcher</string>
+    <string name="set_launcher_disable">Desactivar modo launcher</string>
+    <string name="set_buffer">Búfer de red (ms)</string>
+    <string name="set_transport">Transporte RTSP</string>
+    <string name="set_tcp">TCP (recomendado)</string>
+    <string name="set_udp">UDP</string>
+    <string name="set_hw_decode">Decodificación por hardware</string>
+    <string name="set_audio">Audio</string>
+    <string name="set_pin_set">Definir PIN</string>
+    <string name="set_pin_remove">Quitar PIN</string>
+    <string name="set_export">Exportar ajustes</string>
+    <string name="set_import">Importar ajustes</string>
+    <string name="set_autostart">Iniciar tras el arranque</string>
+    <string name="settings_transport_title">Transporte RTSP</string>
+    <string name="settings_buffer_title">Búfer de red (ms)</string>
+    <string name="settings_pin_prompt">Introduzca el PIN</string>
+    <string name="settings_pin_new">Introduzca el PIN nuevo (vacío para quitar)</string>
+    <string name="favorite_saved">Favorito guardado.</string>
+    <string name="favorite_cleared">Favorito eliminado.</string>
+    <string name="launcher_unavailable">El dispositivo no permite cambiar el launcher.</string>
+    <string name="export_credentials_q">¿Incluir credenciales (usuario/contraseña) en la exportación? Por seguridad, no las incluya.</string>
+    <string name="export_done">Exportado a %1$s</string>
+    <string name="export_failed">Error al exportar.</string>
+    <string name="import_done">%1$d cámara(s) importada(s).</string>
+    <string name="import_failed">Error al importar. Verifique el archivo.</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_title">Diagnóstico</string>
+    <string name="diag_local_ip">IP local: %1$s</string>
+    <string name="diag_no_ip">No fue posible identificar la IP local.</string>
+    <string name="diag_recent_events">Eventos recientes:</string>
+
+    <!-- Event log -->
+    <string name="log_vlc_event">Evento VLC %1$s</string>
+    <string name="log_stall">Sin progreso durante 45 s</string>
+    <string name="log_reconnect_manual">manual</string>
+    <string name="log_reconnect_attempt">intento tras %1$d ms</string>
+
+    <!-- About -->
+    <string name="about_title">Acerca de la app</string>
+    <string name="about_text">ONVIFLocalCam\n\nVisor de cámaras IP locales compatibles con ONVIF y RTSP.\n\nFunciona íntegramente en la red local, sin servidores externos, cuentas, nube ni telemetría.\n\nLicencia: GPL-3.0-or-later.\n\nReproducción: LibVLC.\n\nAutor: PSDurco\nGitHub: https://github.com/psdurco\nLinkedIn: https://www.linkedin.com/in/psdurco/</string>
+</resources>

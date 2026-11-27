@@ -1,0 +1,2 @@
+# Privacy / Privacidade
+The application has no analytics, ads, accounts or external backend. Camera addresses and credentials are stored on the device, encrypted with Android Keystore AES-GCM. Android cloud backup is disabled. Camera discovery and streaming require network access. Configured endpoints can be outside the LAN; use trusted endpoints. No intentional telemetry is implemented in application code. Dependency network behavior has not been independently audited.

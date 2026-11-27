@@ -1,0 +1,81 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## [1.1.0] - 2026-11-27
+
+### Added
+
+- **Internationalization**: UI translated into Portuguese (Brazil), English
+  (default) and Spanish, following the Android system language. Every UI message,
+  discovery label and event-log entry now comes from string resources
+  (`values/`, `values-pt/`, `values-es/`).
+- `res/xml/locales_config.xml` plus `android:localeConfig` in the manifest,
+  enabling per-app language selection on Android 13+.
+- README section about **EKASA** cameras: RTSP access (no ONVIF) and manual setup
+  using the connection string template.
+
+### Changed
+
+- The sample camera seeded on first run was renamed to **EKASA**, with a masked
+  password (`*****`) and a generic documentation IP (`10.10.10.10:8554`) — no
+  developer network data is distributed in the APK.
+- README rewritten in Markdown, with a table of contents, camera type table,
+  build/install instructions, languages, security notes and screenshots.
+- Discovery labels (`FoundDevice`) now carry kind and host; the translation is
+  resolved in the UI layer (`Onvif.DeviceKind`).
+- Version bumped to 1.1.0 (versionCode 2).
+
+### Removed
+
+- Real IP address, port and password of the developer's local network from the
+  distributed source and APK.
+
+## [1.0.0] - 2026-11-27
+
+### Added
+
+- ONVIF discovery through WS-Discovery (UDP multicast) with `MulticastLock`.
+- Controlled local subnet scan with bounded concurrency, timeout, cancellation
+  and progress reporting, including detection of RTSP-only cameras (e.g. Tuya)
+  with the RTSP URL pre-filled.
+- Manual camera setup (IP/hostname, ONVIF port, user, password, main and
+  secondary RTSP URL), including RTSP-only cameras.
+- ONVIF queries: `GetDeviceInformation`, `GetCapabilities`, `GetProfiles` and
+  `GetStreamUri` (Media1 with Media2 fallback).
+- WS-Security UsernameToken (PasswordDigest) and HTTP Basic/Digest
+  authentication.
+- RTSP playback through LibVLC: H.264/H.265/MJPEG, TCP/UDP transport, hardware
+  decoding and configurable buffer.
+- Grids of 1, 2, 4, 6, 9 and 16 cameras with per-position selection and
+  full-screen expansion.
+- Favorites and automatic restore of the last layout.
+- Automatic reconnection with progressive backoff and a frozen-stream watchdog.
+- Screen kept awake, immersive mode, autoplay on launch, optional autostart after
+  boot and Android TV launcher support.
+- D-pad/remote navigation with focus highlight.
+- Local storage with AES-GCM encryption (Android Keystore) for credentials.
+- Optional PIN protection for the settings.
+- Settings import/export (without credentials by default).
+- Dark interface in Brazilian Portuguese, with all texts in string resources.
+- Unit tests for IP/URL/port validation, XML parsing (XXE protection) and HTTP
+  Digest.
+- Documentation: README, BUILD, INSTALL, ARCHITECTURE, THIRD_PARTY_NOTICES,
+  CHANGELOG and a GitHub Actions workflow.
+
+### Fixed
+
+- Syntax error in the original code (single-line `edit` method).
+- Gradle Wrapper configuration (8.11.1), `android.useAndroidX=true` and
+  `local.properties` moved to the project root.
+- Hostname validation that accepted malformed IPs such as `999.999.999.999`.
+- Playback that never started: `Session.start()` was not called after creation
+  (the status stayed on "waiting…").
+- RTSP transport forced to TCP at media level (`:rtsp-tcp`), allowing playback
+  across NAT/routing.
+
+## [0.1.0] - 2026-11-25
+
+### Added
+
+- Initial (uncompiled) implementation of the ONVIF/RTSP viewer.
