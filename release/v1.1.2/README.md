@@ -1,9 +1,9 @@
-# ONVIFLocalCam 1.1.1 — APK de produção
+# ONVIFLocalCam 1.1.2 — APK de produção
 
 Pasta com os binários da versão final, assinados com a **chave de produção** do
 projeto. É o artefato pronto para distribuição e para envio ao Google Play.
 
-- `versionCode` **3** · `versionName` **1.1.1** · `applicationId`
+- `versionCode` **4** · `versionName` **1.1.2** · `applicationId`
   `br.com.psdurco.onviflocalcam`
 - Assinatura: APK Signature Scheme v2, RSA 4096
 - Certificado SHA-256:
@@ -14,30 +14,41 @@ projeto. É o artefato pronto para distribuição e para envio ao Google Play.
 
 | Arquivo | ABI | Tamanho | Onde está |
 |---------|-----|--------:|-----------|
-| `ONVIFLocalCam-1.1.1-arm64-v8a.apk` | arm64-v8a | 52 MiB | neste repositório |
-| `ONVIFLocalCam-1.1.1-universal.apk` | todas as 4 ABIs | 191 MiB | neste repositório, via **Git LFS** |
-| `ONVIFLocalCam-1.1.1-armeabi-v7a.apk` | armeabi-v7a | 40 MiB | [Release v1.1.1](../../../releases/tag/v1.1.1) |
-| `ONVIFLocalCam-1.1.1-x86.apk` | x86 | 48 MiB | [Release v1.1.1](../../../releases/tag/v1.1.1) |
-| `ONVIFLocalCam-1.1.1-x86_64.apk` | x86_64 | 57 MiB | [Release v1.1.1](../../../releases/tag/v1.1.1) |
-| `ONVIFLocalCam-1.1.1.aab` | bundle universal | 85 MiB | [Release v1.1.1](../../../releases/tag/v1.1.1) |
+| `ONVIFLocalCam-1.1.2-arm64-v8a.apk` | arm64-v8a | 44 MiB | neste repositório |
+| `ONVIFLocalCam-1.1.2-universal.apk` | todas as 4 ABIs | 176 MiB | neste repositório, via **Git LFS** |
+| `ONVIFLocalCam-1.1.2-armeabi-v7a.apk` | armeabi-v7a | 40 MiB | [Release v1.1.2](../../../releases/tag/v1.1.2) |
+| `ONVIFLocalCam-1.1.2-x86.apk` | x86 | 48 MiB | [Release v1.1.2](../../../releases/tag/v1.1.2) |
+| `ONVIFLocalCam-1.1.2-x86_64.apk` | x86_64 | 50 MiB | [Release v1.1.2](../../../releases/tag/v1.1.2) |
+| `ONVIFLocalCam-1.1.2.aab` | bundle universal | 82 MiB | [Release v1.1.2](../../../releases/tag/v1.1.2) |
 
 O APK universal é distribuído por Git LFS porque o GitHub recusa arquivos acima
 de 100 MiB no histórico do git. Ao clonar sem `git lfs`, o arquivo aparece como
 ponteiro de texto; rode `git lfs pull` (ou baixe pela página do Release) para
 obter o binário.
 
+## Novidades da 1.1.2
+
+- **Barra de botões com auto-ocultação** no mosaico/grade e na tela cheia:
+  desaparece após alguns segundos e reaparece com qualquer tecla do controle
+  remoto; o foco sobe e desce entre o vídeo e os botões pelo D-Pad.
+- **Menor latência** em transmissões ao vivo: cache de rede padrão reduzido de
+  1000 ms para 300 ms e clock-jitter do VLC em 0.
+- A câmera de exemplo (`EKASA`) continua sendo apenas um modelo com dados
+  ilustrativos — nenhum IP, usuário ou senha reais são distribuídos no APK.
+
 ## Instalação
 
 ```bash
 # escolha a ABI do aparelho (arm64-v8a cobre praticamente todos os celulares atuais)
-adb install -r ONVIFLocalCam-1.1.1-arm64-v8a.apk
+adb install -r ONVIFLocalCam-1.1.2-arm64-v8a.apk
 ```
 
 Ou copie o APK para o aparelho e abra-o (é preciso permitir "instalar apps
 desconhecidos" para o gerenciador de arquivos).
 
 > A 1.1.1 mudou a chave de assinatura em relação à 1.1.0 (que era assinada com a
-> chave de debug). Se a 1.1.0 estiver instalada, desinstale antes:
+> chave de debug). A 1.1.2 mantém a mesma chave da 1.1.1 e instala por cima
+> normalmente; se a 1.1.0 estiver instalada, desinstale antes:
 > `adb uninstall br.com.psdurco.onviflocalcam`.
 
 ## Verificação de integridade
@@ -47,17 +58,17 @@ sha256sum -c SHA256SUMS.txt
 ```
 
 Conteúdo de `SHA256SUMS.txt` desta pasta (os demais APKs têm checksum no arquivo
-`SHA256SUMS-1.1.1.txt` do [Release v1.1.1](../../../releases/tag/v1.1.1)):
+`SHA256SUMS-1.1.2.txt` do [Release v1.1.2](../../../releases/tag/v1.1.2)):
 
 ```text
-69472b1b7990ce11febd9ea2888a3d674cbb118a5c40a4e0953df88f1b7cc30c  ONVIFLocalCam-1.1.1-arm64-v8a.apk
-7a77a93a9ed5a467337de50c7964f15a48fa61760077d4a9c4fa01ce7d2aeb7e  ONVIFLocalCam-1.1.1-universal.apk
+fe3f33d008d6c950b4f229395ef243ba8113c6d2136328a2aca08b3f0e44937e  ONVIFLocalCam-1.1.2-arm64-v8a.apk
+ffc954fda0198fcaa8079c2349bfa83fcce418b9e5f1007c7a1d5f3cd158c086  ONVIFLocalCam-1.1.2-universal.apk
 ```
 
 Para conferir a assinatura do APK:
 
 ```bash
-apksigner verify --print-certs ONVIFLocalCam-1.1.1-arm64-v8a.apk
+apksigner verify --print-certs ONVIFLocalCam-1.1.2-arm64-v8a.apk
 ```
 
 ## Como gerar novamente

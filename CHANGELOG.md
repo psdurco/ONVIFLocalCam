@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.2] - 2026-12-15
+
+### Changed
+
+- **Auto-hiding controls**: the button bar of the mosaic/grid view now hides
+  itself after a few seconds, just like the fullscreen playback controls, and
+  comes back when any key is pressed on the remote. While focus is on one of its
+  buttons the bar stays visible; D-Pad down moves focus into the bar and up
+  returns it to the video.
+- Fullscreen controls now also reappear on any key press (not only on D-Pad
+  keys), keeping the same auto-hide behaviour.
+- **Lower latency on live streams**: default network/live caching reduced from
+  1000 ms to 300 ms and VLC clock jitter set to 0, with dropped late/skipped
+  frames for live RTSP playback (~4 s of end-to-end delay down to ~1.5 s on a
+  LAN camera).
+- Version bumped to 1.1.2 (versionCode 4).
+
 ## [1.1.1] - 2026-11-27
 
 ### Changed

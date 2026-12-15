@@ -72,9 +72,12 @@ class MainActivity : Activity() {
     private var currentScale = 1.0f
     private var fullscreenBar: LinearLayout? = null
     private var hideBarJob: Job? = null
+    private var gridBar: LinearLayout? = null
+    private var gridBarHideJob: Job? = null
+    private var barReturnFocus: View? = null
 
     // Configurações de reprodução
-    private var networkCachingMs = 1000
+    private var networkCachingMs = 300
     private var useTcp = true
     private var hwDecode = true
     private var audioEnabled = false
@@ -156,17 +159,63 @@ class MainActivity : Activity() {
         navigateBack()
     }
 
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (screen == Screen.FULLSCREEN) {
-            when (keyCode) {
-                KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN,
-                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT,
-                KeyEvent.KEYCODE_DPAD_CENTER -> showFullscreenControls()
-                KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_PAGE_UP -> { zoomBy(0.25f); return true }
-                KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_PAGE_DOWN -> { zoomBy(-0.25f); return true }
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            if (screen == Screen.GRID) {
+                // Qualquer tecla do controle traz a barra de volta por alguns segundos.
+                showGridControls()
+            } else if (screen == Screen.FULLSCREEN) {
+                when (event.keyCode) {
+                    KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_PAGE_UP -> { showFullscreenControls(); zoomBy(0.25f); return true }
+                    KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_PAGE_DOWN -> { showFullscreenControls(); zoomBy(-0.25f); return true }
+                }
+                // Qualquer tecla do controle traz a barra de volta por alguns segundos.
+                showFullscreenControls()
+            }
+            // A barra sobrepõe a área de vídeo (mesma borda inferior): o foco sobe
+            // dela com DPAD_UP e desce para ela com DPAD_DOWN quando não há mais
+            // nada abaixo do item focado.
+            val bar = when (screen) {
+                Screen.GRID -> gridBar
+                Screen.FULLSCREEN -> fullscreenBar
+                else -> null
+            }
+            if (bar != null && bar.visibility == View.VISIBLE) {
+                if (bar.findFocus() != null) {
+                    if (event.keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+                        val target = barReturnFocus?.takeIf { it.isAttachedToWindow }
+                        barReturnFocus = null
+                        if (target != null) target.requestFocus() else focusContent()
+                        return true
+                    }
+                } else if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    val cur = currentFocus
+                    val below = cur?.focusSearch(View.FOCUS_DOWN)
+                    if (cur != null && (below == null || below === cur)) {
+                        barReturnFocus = cur
+                        (bar.getChildAt(0) ?: bar).requestFocus()
+                        return true
+                    }
+                }
             }
         }
-        return super.onKeyDown(keyCode, event)
+        return super.dispatchKeyEvent(event)
+    }
+
+    /** Devolve o foco ao conteúdo da tela atual (vídeo em tela cheia ou grade). */
+    private fun focusContent() {
+        val first = root.getChildAt(0) ?: return
+        if (first is ViewGroup && !first.isFocusable) {
+            for (i in 0 until first.childCount) {
+                val c = first.getChildAt(i)
+                if (c.isFocusable) {
+                    c.requestFocus()
+                    return
+                }
+            }
+        } else {
+            first.requestFocus()
+        }
     }
 
     private fun pushBack(previous: () -> Unit) {
@@ -194,7 +243,14 @@ class MainActivity : Activity() {
         hideBarJob?.cancel()
         hideBarJob = scope.launch {
             delay(4000)
-            fullscreenBar?.visibility = View.GONE
+            val bar = fullscreenBar ?: return@launch
+            if (screen != Screen.FULLSCREEN) return@launch
+            // Enquanto o foco estiver em um botão da barra, mantém visível.
+            if (bar.findFocus() != null) {
+                showFullscreenControls()
+                return@launch
+            }
+            bar.visibility = View.GONE
         }
     }
 
@@ -211,7 +267,7 @@ class MainActivity : Activity() {
     // ---------------------------------------------------------------------
 
     private fun loadPlaybackSettings() {
-        networkCachingMs = settingsPrefs.getInt("network_caching", 1000)
+        networkCachingMs = settingsPrefs.getInt("network_caching", 300)
         useTcp = settingsPrefs.getBoolean("use_tcp", true)
         hwDecode = settingsPrefs.getBoolean("hw_decode", true)
         audioEnabled = settingsPrefs.getBoolean("audio", false)
@@ -223,6 +279,8 @@ class MainActivity : Activity() {
         options.add("--no-audio-time-stretch")
         options.add("--network-caching=$networkCachingMs")
         options.add("--live-caching=$networkCachingMs")
+        // Menos latência em transmissões ao vivo na LAN.
+        options.add("--clock-jitter=0")
         if (useTcp) options.add("--rtsp-tcp")
         return LibVLC(this, options)
     }
@@ -252,6 +310,10 @@ class MainActivity : Activity() {
 
     private fun clearContent() {
         stopSessions()
+        hideBarJob?.cancel()
+        gridBarHideJob?.cancel()
+        fullscreenBar = null
+        gridBar = null
         root.removeAllViews()
     }
 
@@ -456,10 +518,32 @@ class MainActivity : Activity() {
             grid.addView(cell, lp)
         }
         root.addView(grid, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        root.addView(buildGridControls(), FrameLayout.LayoutParams(
+        val bar = buildGridControls()
+        gridBar = bar
+        root.addView(bar, FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM
         ))
+        showGridControls()
         persistLayout()
+    }
+
+    /** Exibe a barra da grade e agenda a auto-ocultação (reaparece ao pressionar
+     *  qualquer tecla do controle, como na tela cheia). */
+    private fun showGridControls() {
+        val bar = gridBar ?: return
+        if (screen != Screen.GRID) return
+        bar.visibility = View.VISIBLE
+        gridBarHideJob?.cancel()
+        gridBarHideJob = scope.launch {
+            delay(4000)
+            if (screen != Screen.GRID || gridBar !== bar) return@launch
+            // Enquanto o foco estiver em um botão da barra, mantém visível.
+            if (bar.findFocus() != null) {
+                showGridControls()
+                return@launch
+            }
+            bar.visibility = View.GONE
+        }
     }
 
     private fun buildCell(cam: Camera?, pos: Int): FrameLayout {
@@ -700,6 +784,9 @@ class MainActivity : Activity() {
                 m.setHWDecoderEnabled(hwDecode, false)
                 if (useTcp) m.addOption(":rtsp-tcp")
                 m.addOption(":network-caching=$networkCachingMs")
+                m.addOption(":clock-jitter=0")
+                m.addOption(":drop-late-frames")
+                m.addOption(":skip-frames")
                 if (camera.user.isNotEmpty()) {
                     m.addOption(":rtsp-user=${camera.user}")
                     m.addOption(":rtsp-pwd=${camera.password}")
